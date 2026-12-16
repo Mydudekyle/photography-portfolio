@@ -433,7 +433,14 @@
       <div><h3>Creative</h3><p>Cutdowns, hooks and vertical edits made from the artist's own footage and built to hold attention in the feed.</p></div>
       <div><h3>Results</h3><p>Views, watch time and audience growth tracked through the campaign, with clear reporting back to the label.</p></div>
     </div>
-    <div class="reel-grid camp-ads" id="camp-ads"></div>
+    <div class="camp-ads" id="camp-wrap">
+      <div class="reel-stage">
+        <div class="reel-grid reel-track" id="camp-ads"></div>
+        <button class="mv-arrow reel-prev" id="camp-prev" aria-label="Previous ad">←</button>
+        <button class="mv-arrow reel-next" id="camp-next" aria-label="Next ad">→</button>
+      </div>
+      <div class="reel-count" id="camp-count"></div>
+    </div>
     <div class="camp-stats" id="camp-stats"></div>
     <p class="camp-clients" id="camp-clients" hidden></p>
   </div>
@@ -692,32 +699,36 @@
       <h3>${esc(r.title)}</h3>
       ${r.credit ? `<div class="role">${esc(r.credit)}</div>` : ''}
     </article>`;
-  if (SITE.reels.length) {
-    const track = $('reel-grid');
-    track.innerHTML = SITE.reels.map(reelCard).join('');
+  // Swipe carousel: one card per swipe on phones, arrows on desktop; only one video plays at a time
+  const carousel = (items, trackId, prevId, nextId, countId) => {
+    const track = $(trackId);
+    track.innerHTML = items.map(reelCard).join('');
     const cards = [...track.children];
     const step = () => cards[0].getBoundingClientRect().width + 16;
-    const current = () => Math.round(track.scrollLeft / step());
     const update = () => {
-      const i = Math.min(current(), cards.length - 1);
-      $('reel-count').textContent = `${i + 1} / ${cards.length} · swipe for more`;
-      $('reel-prev').disabled = track.scrollLeft < 8;
-      $('reel-next').disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 8;
+      const i = Math.min(Math.round(track.scrollLeft / step()), cards.length - 1);
+      const fits = track.scrollWidth <= track.clientWidth + 8;
+      $(countId).textContent = fits ? '' : `${i + 1} / ${cards.length} · swipe for more`;
+      $(prevId).disabled = track.scrollLeft < 8;
+      $(nextId).disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 8;
     };
-    $('reel-prev').addEventListener('click', () => track.scrollBy({ left: -step(), behavior: 'smooth' }));
-    $('reel-next').addEventListener('click', () => track.scrollBy({ left: step(), behavior: 'smooth' }));
+    $(prevId).addEventListener('click', () => track.scrollBy({ left: -step(), behavior: 'smooth' }));
+    $(nextId).addEventListener('click', () => track.scrollBy({ left: step(), behavior: 'smooth' }));
     track.addEventListener('scroll', () => requestAnimationFrame(update), { passive: true });
     window.addEventListener('resize', update);
-    // Only one reel plays at a time
     track.addEventListener('play', e => cards.forEach(c => { const v = c.querySelector('video'); if (v !== e.target) v.pause(); }), true);
     update();
+  };
+  if (SITE.reels.length) {
+    carousel(SITE.reels, 'reel-grid', 'reel-prev', 'reel-next', 'reel-count');
   } else {
     $('reel').hidden = true;
     $('nav-reel').hidden = true;
   }
 
   // Artist campaign ads, numbers and clients (each hides itself until filled in)
-  $('camp-ads').innerHTML = SITE.campaignAds.map(reelCard).join('');
+  if (SITE.campaignAds.length) carousel(SITE.campaignAds, 'camp-ads', 'camp-prev', 'camp-next', 'camp-count');
+  else $('camp-wrap').hidden = true;
   $('camp-stats').innerHTML = SITE.campaignStats.map(s => `<div><strong>${esc(s.value)}</strong><span>${esc(s.label)}</span></div>`).join('');
   if (SITE.campaignClients.length) {
     $('camp-clients').textContent = 'Campaigns for ' + SITE.campaignClients.join(' · ');
