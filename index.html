@@ -55,6 +55,8 @@
         { title: "Casino Night", credit: "Private event · Shot & edited", video: "media/reel-mansion-event.mp4", image: "media/reel-mansion-event.jpg" },
         { title: "Arturia Studio Session", credit: "Nikki Paige · Studiyacht", video: "media/reel-arturia-studio.mp4", image: "media/reel-arturia-studio.jpg" },
         { title: "Purpose Over Pleasure", credit: "Podcast clip · Vertical cut & captions", video: "media/reel-purpose-over-pleasure.mp4", image: "media/reel-purpose-over-pleasure.jpg" },
+        { title: "The Truth and the Chisme", credit: "Podcast hook montage · Edit & captions", video: "media/reel-truth-and-chisme.mp4", image: "media/reel-truth-and-chisme.jpg" },
+        { title: "The White Horse Shampoo", credit: "Brand spot · Shot & edited", video: "media/reel-white-horse-shampoo.mp4", image: "media/reel-white-horse-shampoo.jpg" },
         { title: "Boycotting · Teaser", credit: "Nikki Paige · Directed by Kyle Russell", video: "media/reel-boycotting-teaser.mp4", image: "media/reel-boycotting-teaser.jpg" }
       ],
 
@@ -106,6 +108,27 @@
           image: "media/kovenant-arc-card.jpg", video: ""
         }
       ],
+
+      // Video behind the intro. "wide" plays on landscape screens, "vertical" on phones.
+      // Leave both empty to fall back to the first Selected Work video.
+      heroVideo: { wide: "media/hero-bts-wide.mp4", vertical: "media/hero-bts-vertical.mp4" },
+
+      // NoHudle Podcast section: one swipe carousel of everything Kyle makes for the show.
+      // type "video" plays inline; type "image" opens full size on tap. Leave slides empty to hide the section.
+      nohudle: {
+        intro: "I run NoHudle start to finish: filming every episode, editing the full show and the clips, making the thumbnails and promos, writing the YouTube descriptions and running their social media.",
+        stats: "120K Instagram views in 30 days · 5 clips a week",
+        slides: [
+          { type: "video", src: "media/reel-nohudle-hook-montage.mp4", poster: "media/reel-nohudle-hook-montage.jpg", label: "Hook montage · EP 3 with Marcus Fakatou" },
+          { type: "video", src: "media/nohudle-bts-set.mp4", poster: "media/nohudle-bts-set.jpg", label: "On set · Christmas episode" },
+          { type: "image", src: "media/nohudle-electrolit.jpg", label: "Sponsored episode · Electrolit" },
+          { type: "image", src: "media/nohudle-thumbs-stack.jpg", label: "Thumbnails · EP 1–5", tall: true },
+          { type: "image", src: "media/nohudle-promo-kasi.jpg", label: "Guest promo · Kasi Currie" },
+          { type: "image", src: "media/nohudle-promo-jeremy-nate.jpg", label: "Guest promo · Jeremy & Nate Mellalieu" },
+          { type: "image", src: "media/nohudle-deck-cover.jpg", label: "Brand partnership deck" },
+          { type: "image", src: "media/nohudle-deck-reach.jpg", label: "Brand deck · Instagram reach" }
+        ]
+      },
 
       // Artist campaigns: headline numbers and who you've run ads for.
       // Leave empty to hide. Example stats: { value: "2M+", label: "Views driven" }
@@ -172,6 +195,7 @@
     .hero-bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, var(--bg) 5%, transparent 60%); }
     .eyebrow { font-size: .78rem; letter-spacing: .22em; text-transform: uppercase; color: var(--accent); margin-bottom: 20px; }
     .hero h1 { font-family: var(--serif); font-weight: 800; text-transform: uppercase; font-size: clamp(3.4rem, 11vw, 8.5rem); line-height: .9; letter-spacing: 0; }
+    .hero-name { color: var(--accent); font-weight: 700; }
     .hero p { max-width: 520px; color: var(--muted); margin: 24px 0 36px; font-size: 1.05rem; }
     .btns { display: flex; gap: 14px; flex-wrap: wrap; }
     .filmed-for { margin-top: 40px; display: flex; flex-wrap: wrap; gap: 8px 28px; align-items: baseline; font-size: .9rem; color: var(--muted); }
@@ -285,12 +309,24 @@
     .lightbox { position: fixed; inset: 0; z-index: 100; background: rgba(0,0,0,.94); display: none; place-items: center; padding: 24px; cursor: zoom-out; }
     .lightbox.open { display: grid; }
     .lightbox img { max-height: 90vh; width: auto; border-radius: 4px; }
+    .lb-close { position: fixed; top: 16px; right: 16px; z-index: 101; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: rgba(13,13,14,.8); color: var(--text); font-size: 1.1rem; cursor: pointer; }
+    .lightbox.open.tall { display: block; overflow-y: auto; }
+    .lightbox.tall img { max-height: none; width: min(960px, 100%); margin: 0 auto; display: block; }
 
     /* ── ABOUT ── */
     .about { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(32px, 6vw, 88px); align-items: center; }
     .about img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 30%; border-radius: 6px; }
     .about p { color: var(--muted); margin-bottom: 18px; font-size: 1.05rem; max-width: 56ch; }
     .about p strong { color: var(--text); font-weight: 500; }
+    /* ── NOHUDLE: mixed slides at one height, width follows each slide's shape ── */
+    .nh-stats { color: var(--accent); font-size: .85rem; letter-spacing: .12em; text-transform: uppercase; margin: -36px 0 40px; }
+    .nh-stats:empty { display: none; }
+    .nh-track { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch; padding-bottom: 4px; }
+    .nh-track::-webkit-scrollbar { display: none; }
+    .nh-slide { flex: 0 0 auto; scroll-snap-align: start; margin: 0; max-width: 88vw; }
+    .nh-slide video, .nh-slide img { height: min(520px, 62vh); width: auto; max-width: 88vw; object-fit: cover; display: block; border-radius: 6px; background: #000; }
+    .nh-slide img { cursor: zoom-in; }
+    .nh-slide figcaption { color: var(--muted); font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; margin-top: 12px; max-width: 40ch; }
     /* ── ARTIST CAMPAIGNS ── */
     .camp-lead { font-weight: 500; font-size: clamp(1.15rem, 2.2vw, 1.5rem); line-height: 1.45; max-width: 32ch; margin-bottom: 56px; }
     .camp-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
@@ -367,6 +403,7 @@
     <li id="nav-mv"><a href="#music-videos">Music Videos</a></li>
     <li id="nav-creators"><a href="#creators">YouTube</a></li>
     <li id="nav-reel"><a href="#reel">Reel</a></li>
+    <li id="nav-nohudle"><a href="#nohudle">NoHudle</a></li>
     <li><a href="#campaigns">Campaigns</a></li>
     <li><a href="#work">Work</a></li>
     <li id="nav-photo"><a href="#photo">Photo</a></li>
@@ -379,8 +416,7 @@
   <div class="hero-bg" id="hero-bg"></div>
   <div class="wrap">
     <div class="eyebrow">Director · Videographer · Social</div>
-    <h1>From the stage<br />to the screen.</h1>
-    <p>I'm Kyle Russell, a Los Angeles director and videographer. I direct, shoot and edit music videos, live sets and event recaps, with 6M+ views on the videos I've made for artists. I also film for YouTubers and edit podcasts, and what I love most is telling a story through the edit.</p>
+    <p>I'm <strong class="hero-name">Kyle Russell</strong>, a Los Angeles director and videographer. I direct, shoot and edit music videos, live sets and event recaps, with 6M+ views on the videos I've made for artists. I also film for YouTubers and edit podcasts, and what I love most is telling a story through the edit.</p>
     <div class="btns">
       <a href="#music-videos" class="btn primary">See the work ↓</a>
       <a href="#contact" class="btn">Get in touch</a>
@@ -421,6 +457,20 @@
       <button class="mv-arrow reel-next" id="reel-next" aria-label="Next reel">→</button>
     </div>
     <div class="reel-count" id="reel-count"></div>
+  </div>
+</section>
+
+<section id="nohudle">
+  <div class="wrap">
+    <div class="section-head"><h2>NoHudle Podcast</h2><span>Film · Edit · Post · Social</span></div>
+    <p class="camp-lead" id="nh-intro"></p>
+    <p class="nh-stats" id="nh-stats"></p>
+    <div class="reel-stage">
+      <div class="nh-track" id="nh-track"></div>
+      <button class="mv-arrow reel-prev" id="nh-prev" aria-label="Previous slide">←</button>
+      <button class="mv-arrow reel-next" id="nh-next" aria-label="Next slide">→</button>
+    </div>
+    <div class="reel-count" id="nh-count"></div>
   </div>
 </section>
 
@@ -542,7 +592,7 @@
   </div>
 </footer>
 
-<div class="lightbox" id="lightbox"><img alt="" /></div>
+<div class="lightbox" id="lightbox"><button class="lb-close" type="button" aria-label="Close">✕</button><img alt="" /></div>
 
 <script>
   const $ = id => document.getElementById(id);
@@ -640,10 +690,12 @@
     $('nav-mv').hidden = true;
   }
 
-  // Hero background: the first project with a video file plays muted behind the headline
-  const heroClip = SITE.work.find(w => isFile(w.video));
-  if (heroClip) {
-    $('hero-bg').innerHTML = `<video src="${esc(heroClip.video)}" autoplay muted loop playsinline></video>`;
+  // Hero background: the BTS montage (wide or vertical cut to match the screen), else the first project video
+  const hv = SITE.heroVideo || {};
+  const portrait = matchMedia('(max-aspect-ratio: 4/5)').matches;
+  const heroSrc = (portrait ? hv.vertical || hv.wide : hv.wide || hv.vertical) || (SITE.work.find(w => isFile(w.video)) || {}).video;
+  if (heroSrc) {
+    $('hero-bg').innerHTML = `<video src="${esc(heroSrc)}" autoplay muted loop playsinline></video>`;
   }
 
   // Projects, stacked down the page
@@ -726,6 +778,49 @@
     $('nav-reel').hidden = true;
   }
 
+  // NoHudle section: slides of different shapes, so arrows jump to the next slide's edge
+  const nh = SITE.nohudle;
+  if (nh && nh.slides.length) {
+    $('nh-intro').textContent = nh.intro;
+    $('nh-stats').textContent = nh.stats || '';
+    const track = $('nh-track');
+    track.innerHTML = nh.slides.map(sl => `<figure class="nh-slide">
+        ${sl.type === 'video'
+          ? `<video src="${esc(sl.src)}" ${sl.poster ? `poster="${esc(sl.poster)}"` : ''} controls playsinline preload="metadata"></video>`
+          : `<img src="${esc(sl.src)}" alt="${esc(sl.label)}" loading="lazy"${sl.tall ? ' data-tall' : ''}>`}
+        <figcaption>${esc(sl.label)}</figcaption>
+      </figure>`).join('');
+    const slides = [...track.children];
+    const current = () => {
+      const x = track.scrollLeft; let best = 0;
+      slides.forEach((el, i) => { if (Math.abs(el.offsetLeft - track.offsetLeft - x) < Math.abs(slides[best].offsetLeft - track.offsetLeft - x)) best = i; });
+      return best;
+    };
+    const go = d => { const i = Math.max(0, Math.min(slides.length - 1, current() + d)); track.scrollTo({ left: slides[i].offsetLeft - track.offsetLeft, behavior: 'smooth' }); };
+    const update = () => {
+      $('nh-count').textContent = `${current() + 1} / ${slides.length} · swipe for more`;
+      $('nh-prev').disabled = track.scrollLeft < 8;
+      $('nh-next').disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 8;
+    };
+    $('nh-prev').addEventListener('click', () => go(-1));
+    $('nh-next').addEventListener('click', () => go(1));
+    track.addEventListener('scroll', () => requestAnimationFrame(update), { passive: true });
+    window.addEventListener('resize', update);
+    track.addEventListener('play', e => track.querySelectorAll('video').forEach(v => { if (v !== e.target) v.pause(); }), true);
+    track.addEventListener('click', e => {
+      if (e.target.tagName !== 'IMG') return;
+      const lb = $('lightbox');
+      lb.querySelector('img').src = e.target.src;
+      lb.classList.toggle('tall', e.target.hasAttribute('data-tall'));
+      lb.classList.add('open');
+      lb.scrollTop = 0;
+    });
+    update();
+  } else {
+    $('nohudle').hidden = true;
+    $('nav-nohudle').hidden = true;
+  }
+
   // Artist campaign ads, numbers and clients (each hides itself until filled in)
   if (SITE.campaignAds.length) carousel(SITE.campaignAds, 'camp-ads', 'camp-prev', 'camp-next', 'camp-count');
   else $('camp-wrap').hidden = true;
@@ -750,7 +845,8 @@
       $('lightbox').querySelector('img').src = e.target.src;
       $('lightbox').classList.add('open');
     });
-    $('lightbox').addEventListener('click', () => $('lightbox').classList.remove('open'));
+    $('lightbox').addEventListener('click', () => $('lightbox').classList.remove('open', 'tall'));
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') $('lightbox').classList.remove('open', 'tall'); });
   } else {
     $('photo').hidden = true;
     $('nav-photo').hidden = true;
