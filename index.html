@@ -56,7 +56,6 @@
         { title: "Arturia Studio Session", credit: "Nikki Paige · Studiyacht", video: "media/reel-arturia-studio.mp4", image: "media/reel-arturia-studio.jpg" },
         { title: "Purpose Over Pleasure", credit: "Podcast clip · Vertical cut & captions", video: "media/reel-purpose-over-pleasure.mp4", image: "media/reel-purpose-over-pleasure.jpg" },
         { title: "The Truth and the Chisme", credit: "Podcast hook montage · Edit & captions", video: "media/reel-truth-and-chisme.mp4", image: "media/reel-truth-and-chisme.jpg" },
-        { title: "The White Horse Shampoo", credit: "Brand spot · Shot & edited", video: "media/reel-white-horse-shampoo.mp4", image: "media/reel-white-horse-shampoo.jpg" },
         { title: "Boycotting · Teaser", credit: "Nikki Paige · Directed by Kyle Russell", video: "media/reel-boycotting-teaser.mp4", image: "media/reel-boycotting-teaser.jpg" }
       ],
 
@@ -129,6 +128,14 @@
           { type: "image", src: "media/nohudle-deck-reach.jpg", label: "Brand deck · Instagram reach" }
         ]
       },
+
+      // Brands & small business: vertical videos, same format as reels. Leave empty to hide the section.
+      brands: [
+        { title: "Tap Truck Orange County", credit: "The truck & drinks · Shot & edited", video: "media/brand-tap-truck-drinks.mp4", image: "media/brand-tap-truck-drinks.jpg" },
+        { title: "Tap Truck Orange County", credit: "The night & the crowd · Shot & edited", video: "media/brand-tap-truck-crowd.mp4", image: "media/brand-tap-truck-crowd.jpg" },
+        { title: "Carly × Phillips 66", credit: "Sponsored reel · Shot & edited", video: "media/brand-carly-phillips66.mp4", image: "media/brand-carly-phillips66.jpg" },
+        { title: "The White Horse Shampoo", credit: "Brand spot · Shot & edited", video: "media/reel-white-horse-shampoo.mp4", image: "media/reel-white-horse-shampoo.jpg" }
+      ],
 
       // Artist campaigns: headline numbers and who you've run ads for.
       // Leave empty to hide. Example stats: { value: "2M+", label: "Views driven" }
@@ -374,6 +381,11 @@
     [hidden] { display: none !important; }
 
     /* ── MOBILE ── */
+    @media (min-width: 821px) and (max-width: 1290px) {   /* keep the menu on one line on laptops/tablets */
+      nav ul { gap: clamp(10px, 1.6vw, 20px); }
+      nav ul a { font-size: clamp(.66rem, 1.05vw, .8rem); letter-spacing: .08em; white-space: nowrap; }
+      .logo { white-space: nowrap; }
+    }
     @media (max-width: 820px) {
       .menu-btn { display: block; }
       nav ul { position: fixed; inset: 64px 0 auto 0; flex-direction: column; gap: 0; background: rgba(13,13,14,.97); border-bottom: 1px solid var(--line); display: none; }
@@ -404,6 +416,7 @@
     <li id="nav-creators"><a href="#creators">YouTube</a></li>
     <li id="nav-reel"><a href="#reel">Reel</a></li>
     <li id="nav-nohudle"><a href="#nohudle">NoHudle</a></li>
+    <li id="nav-brands"><a href="#brands">Brands</a></li>
     <li><a href="#campaigns">Campaigns</a></li>
     <li><a href="#work">Work</a></li>
     <li id="nav-photo"><a href="#photo">Photo</a></li>
@@ -471,6 +484,20 @@
       <button class="mv-arrow reel-next" id="nh-next" aria-label="Next slide">→</button>
     </div>
     <div class="reel-count" id="nh-count"></div>
+  </div>
+</section>
+
+<section id="brands">
+  <div class="wrap">
+    <div class="section-head"><h2>Brands &amp; small business</h2><span>Short videos for social</span></div>
+    <p class="camp-lead">I film and edit short videos for brands and small businesses: the product, the people behind it, and the customers enjoying it.</p>
+    <div class="reel-stage">
+      <div class="reel-grid reel-track" id="brand-grid"></div>
+      <button class="mv-arrow reel-prev" id="brand-prev" aria-label="Previous video">←</button>
+      <button class="mv-arrow reel-next" id="brand-next" aria-label="Next video">→</button>
+    </div>
+    <div class="reel-count" id="brand-count"></div>
+    <div class="btns" style="margin-top:32px"><a href="#contact" class="btn primary">Work with me</a></div>
   </div>
 </section>
 
@@ -776,6 +803,14 @@
   } else {
     $('reel').hidden = true;
     $('nav-reel').hidden = true;
+  }
+
+  // Brands & small business (section hides itself until you add some)
+  if (SITE.brands.length) {
+    carousel(SITE.brands, 'brand-grid', 'brand-prev', 'brand-next', 'brand-count');
+  } else {
+    $('brands').hidden = true;
+    $('nav-brands').hidden = true;
   }
 
   // NoHudle section: slides of different shapes, so arrows jump to the next slide's edge
